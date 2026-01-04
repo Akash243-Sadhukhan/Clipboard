@@ -41,7 +41,7 @@ class HotkeyListener(threading.Thread):
         if isinstance(key, keyboard.Key):
             # Clean up 'Key.enter' -> 'enter'
             return str(key).replace('Key.', '')
-        
+
         # Last resort: use the key code if available
         if hasattr(key, 'vk') and key.vk is not None:
             # Simple number/letter mapping could go here if needed
@@ -65,25 +65,23 @@ class HotkeyListener(threading.Thread):
                 print(f"[DEBUG] Key {name} was not in current_keys set.")
 
     def check_key(self):
-        copy_hotkey = {"ctrl", "c"}          # Ctrl+c
-        paste_hotkey = {"ctrl", "v"}          # Ctrl+v
-        stop_hotkey  = {"ctrl", "shift", "c"} # Ctrl+Shift+C
+        keys_dict = {
+            frozenset({"ctrl", "c"}):"copy_hotkey",
+            frozenset({"ctrl","v"}):"paste_hotkey",
+            frozenset({"ctrl","shift","c"}): "stop_hotkey"
+        }
+        # Sort hotkeys by length (longest first) to prevent partial matches
+        # e.g., check 'ctrl+shift+c' (len 3) BEFORE 'ctrl+c' (len 2)
+        sorted_hotkeys = sorted(keys_dict.items(), key=lambda item: len(item[0]), reverse=True)
+        for key, action in sorted_hotkeys:
+            if key.issubset(self.current_keys):
+                print(f"[DEBUG] {key} detected! Emitting action {action}.")
+                if action == "stop_hotkey":
+                    self.stop()
 
-        if stop_hotkey.issubset(self.current_keys):
-            print("[DEBUG] Ctrl+Shift+C detected! Stopping listener.")
-            self.stop()
-            self.current_keys.clear()
+                self.event_bus.emit("hotkey_triggered", {"hotkey": action})
+                self.current_keys.clear()
 
-        elif paste_hotkey.issubset(self.current_keys):
-            print("[DEBUG] Ctrl+V detected! Emitting event.")
-            self.event_bus.emit("hotkey_triggered", {"hotkey": "ctrl+v"})
-            self.current_keys.clear()
-
-        elif copy_hotkey.issubset(self.current_keys):
-            print("[DEBUG] Ctrl+C detected! Emitting event.")
-            self.event_bus.emit("hotkey_triggered", {"hotkey": "ctrl+c"})
-            self.current_keys.clear()  # avoid multiple triggers if held
-    
     def stop(self):
         if self.listener:
             self.listener.stop()

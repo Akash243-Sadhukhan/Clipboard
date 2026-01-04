@@ -55,6 +55,4 @@ class EventBus:
 
     def start_hotkey_listener(self, hotkey_listener):
         """Start the HotkeyListener thread."""
-        print("[DEBUG] Starting HotkeyListener thread via EventBus...")
         hotkey_listener.start()
-        print("[DEBUG] HotkeyListener thread started in event bus. ")

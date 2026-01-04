@@ -1,0 +1,76 @@
+Traceback (most recent call last):
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\base.py", line 339, in mainloop
+    self.idle()
+    ~~~~~~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\base.py", line 379, in idle
+    Clock.tick()
+    ~~~~~~~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\clock.py", line 733, in tick
+    self.post_idle(ts, self.idle())
+                       ~~~~~~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\clock.py", line 689, in idle
+    usleep(1000000 * sleeptime)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\clock.py", line 965, in usleep
+    _usleep(microseconds, self._sleep_obj)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\clock.py", line 504, in _usleep
+    _kernel32.WaitForSingleObject(obj, 0xffffffff)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\base.py", line 574, in runTouchApp
+    EventLoop.mainloop()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\base.py", line 346, in mainloop
+    stopTouchApp()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\base.py", line 617, in stopTouchApp
+    EventLoop.close()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\base.py", line 198, in close
+    self.stop()
+    ~~~~~~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\base.py", line 216, in stop
+    provider.stop()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\input\providers\wm_pen.py", line 119, in stop
+    SetWindowLong_WndProc_wrapper(self.hwnd, self.old_windProc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\input\providers\wm_common.py", line 115, in _closure
+    oldAddr = func(hWnd, GWL_WNDPROC, cast(wndProc, c_void_p).value)
+ctypes.ArgumentError: argument 3: TypeError: 'NoneType' object cannot be interpreted as an integer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clipboard_manager\main.py", line 48, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clipboard_manager\main.py", line 41, in main
+    clipboard_gui.run()  # This starts the Kivy application loop
+    ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\app.py", line 956, in run
+    runTouchApp()
+    ~~~~~~~~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\base.py", line 576, in runTouchApp
+    stopTouchApp()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\base.py", line 617, in stopTouchApp
+    EventLoop.close()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\base.py", line 198, in close
+    self.stop()
+    ~~~~~~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\base.py", line 216, in stop
+    provider.stop()
+    ~~~~~~~~~~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\input\providers\wm_pen.py", line 119, in stop
+    SetWindowLong_WndProc_wrapper(self.hwnd, self.old_windProc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\input\providers\wm_common.py", line 115, in _closure
+    oldAddr = func(hWnd, GWL_WNDPROC, cast(wndProc, c_void_p).value)
+ctypes.ArgumentError: argument 3: TypeError: 'NoneType' object cannot be interpreted as an integer

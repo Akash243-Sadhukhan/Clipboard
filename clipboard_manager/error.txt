@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clipboard_manager\main.py", line 48, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\MY PC\PycharmProjects\Clipboard\clipboard_manager\main.py", line 41, in main
+    clipboard_gui.run()  # This starts the Kivy application loop
+    ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\kivy\app.py", line 956, in run
+    runTouchApp()
+    ~~~~~~~~~~~^^
+  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\kivy\base.py", line 574, in runTouchApp
+    EventLoop.mainloop()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\kivy\base.py", line 339, in mainloop
+    self.idle()
+    ~~~~~~~~~^^
+  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\kivy\base.py", line 379, in idle
+    Clock.tick()
+    ~~~~~~~~~~^^
+  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\kivy\clock.py", line 733, in tick
+    self.post_idle(ts, self.idle())
+                       ~~~~~~~~~^^
+  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\kivy\clock.py", line 689, in idle
+    usleep(1000000 * sleeptime)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\kivy\clock.py", line 965, in usleep
+    _usleep(microseconds, self._sleep_obj)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\site-packages\kivy\clock.py", line 504, in _usleep
+    _kernel32.WaitForSingleObject(obj, 0xffffffff)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

@@ -1,0 +1,29 @@
+Starting Clipboard Manager...
+[DEBUG] HotkeyListener thread started.
+running: MainThread
+[DEBUG] GUI Initialized. Subscribing to 'hotkey_triggered' event.
+[DEBUG] Kivy app has started. Ready for events.
+[DEBUG] Key pressed: a
+[DEBUG] Key pressed: s
+[DEBUG] Key pressed: d
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 
+[DEBUG] Key pressed: 

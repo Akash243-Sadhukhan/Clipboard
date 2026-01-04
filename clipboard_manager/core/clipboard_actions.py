@@ -11,11 +11,11 @@ def trigger_copy():
     if system == "Darwin":
         with kb.pressed(Key.cmd):
             kb.press('c')
-            kb.release('c')
+            # kb.release('c')
     else:
         with kb.pressed(Key.ctrl):
             kb.press('c')
-            kb.release('c')
+            # kb.release('c')
     time.sleep(0.1)  # give OS time to update clipboard
 
 def get_clipboard_text():

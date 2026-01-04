@@ -8,8 +8,9 @@ import time
 from core.Event_bus import EventBus
 from core.hotkey_listener import HotkeyListener
 from core.history_manager import HistoryManager
-from gui.app import ClipboardGUI
+from gui.app import MainGui
 
+# from gui.MainApp import MainGui
 
 # Temporary until you plug in the real one
 
@@ -65,7 +66,7 @@ def main():
     event_bus.start_hotkey_listener(hotkey_listener)
 
     # 4. Create GUI (Kivy app)
-    clipboard_gui = ClipboardGUI(event_bus=event_bus, history_manager=history_manager)
+    clipboard_gui = MainGui(event_bus=event_bus, history_manager=history_manager)
 
     # 5. Subscribe GUI to hotkey event BEFORE running the app
     # HotkeyListener emits: event_bus.emit("hotkey_triggered", {"hotkey": "ctrl+v"})

@@ -1,0 +1,25 @@
+Starting Clipboard Manager...
+[DEBUG] HotkeyListener thread started.
+running: MainThread
+[DEBUG] GUI Initialized. Subscribing to 'hotkey_triggered' event.
+[DEBUG] Kivy app has started. Ready for events.
+[DEBUG] Keys pressed: {'a'}
+[DEBUG] Keys pressed: {'a'}
+[DEBUG] Key pressed: Key.ctrl_l
+[DEBUG] Keys pressed: {<Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x16', <Key.ctrl_l: <162>>}
+[DEBUG] Keys pressed: {'\x03', <Key.ctrl_l: <162>>}
