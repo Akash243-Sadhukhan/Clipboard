@@ -22,9 +22,13 @@ class MainGui(App):
         self.is_started = False
         self.event_bus.subscribe("hotkey_triggered", self.show_popup)
 
+    # Inside MainGui in gui/app.py
     def build(self):
-        # Instead of a label, we set the Spotlight widget as the main window content
-        self.spotlight_widget = SpotlightApp(history_manager=self.history_manager)
+        # Pass BOTH history_manager and event_bus to the widget
+        self.spotlight_widget = SpotlightApp(
+            history_manager=self.history_manager,
+            event_bus=self.event_bus  # ✅ Add this line
+        )
         return self.spotlight_widget
 
     def on_start(self):
@@ -40,29 +44,31 @@ class MainGui(App):
         if not self.is_started:
             return
 
-        hotkey_action = data.get("hotkey")
-        print(f"[DEBUG] Handling hotkey_action: {hotkey_action}")
+        action = data.get("hotkey")
 
-        if hotkey_action == "copy_hotkey":
-            print("[DEBUG] Ctrl+C detected. Capturing clipboard.")
-            clipboard_content = Clipboard.get()
-            if clipboard_content:
-                print(f"[DEBUG] data in  clipboard content in app.py widget: {clipboard_content}")
-                self.history_manager.add_to_history(clipboard_content)
+        # CASE 1: USER COPIES DATA (Capture Phase)
+        if action == "copy_hotkey":
+            # Use Kivy's clipboard to get the current string
+            new_content = Clipboard.paste()
 
-                # REFRESH THE LIST: Update the UI with the new item
-                # if self.spotlight_widget:
-                #     self.spotlight_widget.refresh_history()
+            if new_content:
+                # 🚀 CALL THIS: Tell the manager to process and save
+                # We don't update the UI here; we wait for the DB confirmation
+                self.history_manager.handle_save_event(new_content)
 
-        elif hotkey_action == "paste_hotkey":
-            print("[DEBUG] Ctrl+V detected. Showing window.")   # REFRESH THE LIST: Update the UI with the new item
-                # if self.spotlight_widget:
-                #     self.spotlight_widget.refresh_history()
-            
-            # REFRESH THE LIST: Ensure the list is current before showing
+        # CASE 2: USER WANTS TO PASTE (Viewing Phase)
+        elif action == "paste_hotkey":
+            # 🚀 CALL THIS: Ensure the UI is fresh before showing
             if self.spotlight_widget:
                 self.spotlight_widget.refresh_history()
-                
-            # Restore and show the window
-            Window.show()
-            Window.raise_window()
+
+            Window.borderless = True
+
+    def _show_window(self):
+        """Helper to handle the showing/raising logic."""
+        Window.show()
+        Window.raise_window()
+        # Remove the set_window_pos line.
+        # If you want to force it to a specific spot, use:
+        # Window.top = 100
+        # Window.left = 100ft, Window.top)
