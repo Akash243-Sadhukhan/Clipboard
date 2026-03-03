@@ -4,30 +4,54 @@ from kivy.clock import Clock
 from kivy.core.clipboard import Clipboard
 from kivy.core.text import LabelBase
 from kivy.core.window import Window
-from .Spotlight import SpotlightApp
+
+from .widgets.Spotlight import SpotlightApp
 
 # Construct an absolute path to the font file
-font_path = os.path.join(os.path.dirname(__file__), 'DejaVuSansMono.ttf')
-LabelBase.register(name='DejaVuSansMono', fn_regular=font_path)
+font_path = os.path.join(os.path.dirname(__file__), "DejaVuSansMono.ttf")
+LabelBase.register(name="DejaVuSansMono", fn_regular=font_path)
 
-# Set the window to be borderless (looks like a popup)
+# Configure the window to look like a macOS-style floating palette:
+# - borderless
+# - transparent background (content draws its own blurred/glass look)
 Window.borderless = True
+Window.clearcolor = (0, 0, 0, 0)  # fully transparent background
+
 
 class MainGui(App):
+    """
+    Lightweight Kivy shell around the Spotlight history widget.
+
+    Optimizations:
+    - Keeps the window hidden until explicitly requested via a hotkey so
+      it does not consume unnecessary rendering resources.
+    - Reacts to background history updates via the EventBus without polling.
+    """
+
     def __init__(self, event_bus, history_manager, **kwargs):
         super().__init__(**kwargs)
         self.event_bus = event_bus
-        self.history_manager = history_manager
+        self.history = history_manager
         self.spotlight_widget = None
         self.is_started = False
+
+        # Show/hide and refresh are driven by events so the UI stays responsive.
+        self.event_bus.subscribe(
+            "SHOW_POPUP",
+            lambda _: Clock.schedule_once(lambda dt: self._show_window()),
+        )
+        self.event_bus.subscribe(
+            "HISTORY_UPDATED",
+            lambda _: Clock.schedule_once(lambda dt: self.refresh()),
+        )
+        # Listen for hotkeys from the platform listener.
         self.event_bus.subscribe("hotkey_triggered", self.show_popup)
 
-    # Inside MainGui in gui/app.py
     def build(self):
         # Pass BOTH history_manager and event_bus to the widget
         self.spotlight_widget = SpotlightApp(
-            history_manager=self.history_manager,
-            event_bus=self.event_bus  # ✅ Add this line
+            history_manager=self.history,
+            event_bus=self.event_bus,
         )
         return self.spotlight_widget
 
@@ -44,7 +68,7 @@ class MainGui(App):
         if not self.is_started:
             return
 
-        action = data.get("hotkey")
+        action = (data or {}).get("hotkey")
 
         # CASE 1: USER COPIES DATA (Capture Phase)
         if action == "copy_hotkey":
@@ -52,23 +76,24 @@ class MainGui(App):
             new_content = Clipboard.paste()
 
             if new_content:
-                # 🚀 CALL THIS: Tell the manager to process and save
-                # We don't update the UI here; we wait for the DB confirmation
-                self.history_manager.handle_save_event(new_content)
+                # Tell the manager to process and save via its background worker.
+                self.history.handle_save_event(new_content)
 
         # CASE 2: USER WANTS TO PASTE (Viewing Phase)
         elif action == "paste_hotkey":
-            # 🚀 CALL THIS: Ensure the UI is fresh before showing
+            # Ensure the UI is fresh before showing
             if self.spotlight_widget:
                 self.spotlight_widget.refresh_history()
 
             Window.borderless = True
+            self._show_window()
+
+    def refresh(self):
+        # Simply trigger the widget to redraw from the cached history.
+        if self.spotlight_widget:
+            self.spotlight_widget.refresh_history()
 
     def _show_window(self):
         """Helper to handle the showing/raising logic."""
         Window.show()
         Window.raise_window()
-        # Remove the set_window_pos line.
-        # If you want to force it to a specific spot, use:
-        # Window.top = 100
-        # Window.left = 100ft, Window.top)

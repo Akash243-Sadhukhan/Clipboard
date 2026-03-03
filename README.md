@@ -38,3 +38,20 @@ On Windows, global hotkey listening often requires **Administrator privileges**.
 
 ## Debugging
 The application generates a `thread_dump.log` file in the root directory. This file updates every 2 seconds with a snapshot of all running threads, which is useful for debugging deadlocks or stuck threads.
+
+## Architecture & Performance
+
+- **Clipboard monitoring**:
+  - A lightweight `ClipboardMonitor` thread polls the system clipboard and only emits events when the content actually changes.
+  - New clipboard contents are sent via a central `EventBus` as `NEW_CLIPBOARD_DATA` events.
+- **History pipeline**:
+  - `HistoryManager` listens for `NEW_CLIPBOARD_DATA` and adds items to a background work queue.
+  - The worker batches multiple clipboard items per database write, then refreshes a small in-memory cache and emits a `HISTORY_UPDATED` event.
+  - The UI reads from this cache instead of hitting SQLite directly, which keeps redraws fast and responsive.
+- **Database layer**:
+  - `HistoryRepository` stores clips in `clipboard_manager/data/clipboard.db`.
+  - Each clip is de-duplicated using a SHA-256 hash so identical content is not stored more than once, reducing both RAM and disk usage.
+  - SQLite is configured with WAL journaling for fast concurrent reads/writes from the background threads.
+- **UI behavior**:
+  - The main Kivy app (`MainGui`) and the spotlight widget (`SpotlightApp`) subscribe to `HISTORY_UPDATED` and rebuild only the small visible list of recent items.
+  - The number of active Kivy widgets is bounded by the history limit (default ~50 items), which keeps the app lightweight in memory even over long sessions.

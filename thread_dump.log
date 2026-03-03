@@ -1,71 +1,83 @@
-=== THREAD SNAPSHOT AT 21:21:54 ===
+=== THREAD SNAPSHOT AT 21:36:22 ===
 
---- Thread: Thread-2 (ID: 5248) ---
-  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1012, in _bootstrap
+--- Thread: Thread-3 (ID: 6183251968) ---
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1012, in _bootstrap
     self._bootstrap_inner()
-  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
     self.run()
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\pynput\_util\__init__.py", line 212, in run
+  File "/Users/akash/Documents/Clipboard/clip_env/lib/python3.13/site-packages/pynput/_util/__init__.py", line 212, in run
     self._run()
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\pynput\_util\win32.py", line 357, in _run
-    for msg in self._message_loop:
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\pynput\_util\win32.py", line 190, in __iter__
-    r = self._GetMessage(lpmsg, None, 0, 0)
+  File "/Users/akash/Documents/Clipboard/clip_env/lib/python3.13/site-packages/pynput/keyboard/_darwin.py", line 276, in _run
+    super(Listener, self)._run()
+  File "/Users/akash/Documents/Clipboard/clip_env/lib/python3.13/site-packages/pynput/_util/darwin.py", line 235, in _run
+    result = CFRunLoopRunInMode(
 
---- Thread: Thread-1 (ID: 9312) ---
-  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1012, in _bootstrap
+--- Thread: Thread-2 (ID: 6166425600) ---
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1012, in _bootstrap
     self._bootstrap_inner()
-  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
     self.run()
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clipboard_manager\core\hotkey_listener.py", line 18, in run
+  File "/Users/akash/Documents/Clipboard/clipboard_manager/Platform/MacOs/hotkey_listener.py", line 18, in run
     self.listener.join()
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\pynput\_util\__init__.py", line 295, in join
+  File "/Users/akash/Documents/Clipboard/clip_env/lib/python3.13/site-packages/pynput/_util/__init__.py", line 295, in join
     super(AbstractListener, self).join(timeout, *args)
-  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1092, in join
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1092, in join
     self._handle.join(timeout)
 
---- Thread: monitor_thread (ID: 12508) ---
-  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1012, in _bootstrap
+--- Thread: monitor_thread (ID: 6149599232) ---
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1012, in _bootstrap
     self._bootstrap_inner()
-  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
     self.run()
-  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 992, in run
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 992, in run
     self._target(*self._args, **self._kwargs)
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clipboard_manager\main.py", line 40, in log_thread_stacks
-    stack = traceback.format_stack(frame)
+  File "/Users/akash/Documents/Clipboard/clipboard_manager/main.py", line 42, in log_thread_stacks
+    # 6️⃣ Launch GUI (main thread)
 
---- Thread: event_bus (ID: 7852) ---
-  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1012, in _bootstrap
+--- Thread: event_bus (ID: 6132772864) ---
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1012, in _bootstrap
     self._bootstrap_inner()
-  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1041, in _bootstrap_inner
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
     self.run()
-  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 992, in run
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 992, in run
     self._target(*self._args, **self._kwargs)
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clipboard_manager\core\Event_bus.py", line 25, in start
+  File "/Users/akash/Documents/Clipboard/clipboard_manager/core/Event_bus.py", line 25, in start
     event_name, data = self.queue.get()
-  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\queue.py", line 202, in get
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/queue.py", line 202, in get
     self.not_empty.wait()
-  File "C:\Users\MY PC\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 359, in wait
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 359, in wait
     waiter.acquire()
 
---- Thread: MainThread (ID: 9668) ---
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clipboard_manager\main.py", line 99, in <module>
-    main()
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clipboard_manager\main.py", line 76, in main
-    clipboard_gui.run()
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\app.py", line 956, in run
+--- Thread: Thread-1 (_worker) (ID: 6115946496) ---
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1012, in _bootstrap
+    self._bootstrap_inner()
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 1041, in _bootstrap_inner
+    self.run()
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 992, in run
+    self._target(*self._args, **self._kwargs)
+  File "/Users/akash/Documents/Clipboard/clipboard_manager/core/history_manager.py", line 36, in _worker
+    text = self._q.get()
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/queue.py", line 202, in get
+    self.not_empty.wait()
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/threading.py", line 359, in wait
+    waiter.acquire()
+
+--- Thread: MainThread (ID: 8547709056) ---
+  File "/Users/akash/Documents/Clipboard/clipboard_manager/main.py", line 93, in <module>
+  File "/Users/akash/Documents/Clipboard/clipboard_manager/main.py", line 79, in main
+  File "/Users/akash/Documents/Clipboard/clip_env/lib/python3.13/site-packages/kivy/app.py", line 956, in run
     runTouchApp()
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\base.py", line 574, in runTouchApp
+  File "/Users/akash/Documents/Clipboard/clip_env/lib/python3.13/site-packages/kivy/base.py", line 574, in runTouchApp
     EventLoop.mainloop()
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\base.py", line 339, in mainloop
+  File "/Users/akash/Documents/Clipboard/clip_env/lib/python3.13/site-packages/kivy/base.py", line 339, in mainloop
     self.idle()
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\base.py", line 379, in idle
+  File "/Users/akash/Documents/Clipboard/clip_env/lib/python3.13/site-packages/kivy/base.py", line 379, in idle
     Clock.tick()
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\clock.py", line 733, in tick
+  File "/Users/akash/Documents/Clipboard/clip_env/lib/python3.13/site-packages/kivy/clock.py", line 733, in tick
     self.post_idle(ts, self.idle())
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\clock.py", line 689, in idle
+  File "/Users/akash/Documents/Clipboard/clip_env/lib/python3.13/site-packages/kivy/clock.py", line 689, in idle
     usleep(1000000 * sleeptime)
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\clock.py", line 965, in usleep
+  File "/Users/akash/Documents/Clipboard/clip_env/lib/python3.13/site-packages/kivy/clock.py", line 965, in usleep
     _usleep(microseconds, self._sleep_obj)
-  File "C:\Users\MY PC\PycharmProjects\Clipboard\clip.env\Lib\site-packages\kivy\clock.py", line 504, in _usleep
-    _kernel32.WaitForSingleObject(obj, 0xffffffff)
+  File "/Users/akash/Documents/Clipboard/clip_env/lib/python3.13/site-packages/kivy/clock.py", line 556, in _usleep
+    _libc_usleep(int(microseconds))
